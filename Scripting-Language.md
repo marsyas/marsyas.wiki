@@ -47,8 +47,8 @@ A more elaborate example of a Series containing two named SineSources in paralle
 ```
 Series {
     -> Parallel {
-        -> left-sine: SineSource
-        -> right-sine: SineSource
+        -> sine1: SineSource
+        -> sine2: SineSource
     }
     -> volume: Gain
 }
@@ -149,7 +149,7 @@ For example: this Gain will attenuate the output of the SineSource in relation t
 ```
 Series {
     -> sine: SineSource { frequency = 600.0 }
-    -> Gain { gain = (100.0 / /sine1/frequency) }
+    -> Gain { gain = (100.0 / /sine/frequency) }
 }
 ```
 
@@ -157,11 +157,11 @@ The following example creates a series of harmonic oscillations at multiples of 
 ```
 Parallel
 {
-    + (public) frequency = 330
+    + (public) frequency = 330.0
     -> SineSource { frequency = /frequency }
-    -> SineSource { frequency = /frequency * 3.0 }
-    -> SineSource { frequency = /frequency * 5.0 }
-    -> SineSource { frequency = /frequency * 6.0 }
+    -> SineSource { frequency = (/frequency * 3.0) }
+    -> SineSource { frequency = (/frequency * 5.0) }
+    -> SineSource { frequency = (/frequency * 6.0) }
 }
 ```
 
@@ -192,7 +192,7 @@ Parallel
 {
     ~ Channel : Series
     {
-      + frequency = 440
+      + frequency = 440.0
       + gain = 1.0
       -> SineSource { frequency = /frequency }
       -> Gain { gain = /gain }
@@ -202,7 +202,6 @@ Parallel
     -> Channel { frequency = 400.0  gain = 0.2 }
     -> Channel { frequency = 600.0  gain = 0.5 }
 }
-
 ```
 
 #### External Prototypes
@@ -215,7 +214,7 @@ File *channel.mrs:*
 ```
 Series
 {
-    + frequency = 440
+    + frequency = 440.0
     + gain = 1.0
     -> SineSource { frequency = /frequency }
     -> Gain { gain = /gain }
