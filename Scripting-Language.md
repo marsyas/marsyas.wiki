@@ -174,7 +174,7 @@ Parallel
 ### Prototype MarSystems
 
 **Syntax:**
-> *marsystem-prototype* ::= __"~"__ *marsystem-name* __":"__ ( *marsystem* | *filename* )
+> *marsystem-prototype* ::= __"~"__ *marsystem-name* __":"__ ( *marsystem* | *filename* )  
 > *filename* ::= *string*
 
 A prototype is a MarSystem network that itself becomes a MarSystem type. Whenever it is instantiated, a complete copy of the prototype network is created, and additional children and control assignments declared for the particular instance will be merged in.
