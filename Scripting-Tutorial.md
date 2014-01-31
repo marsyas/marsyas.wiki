@@ -1,4 +1,3 @@
-
 ### Make *marsyas-run* stop at end of input file
 
 By default, *marsyas-run* will run a network indefinitely. If you use it to process a soundfile, it will not automatically stop at the end of the file, but will continue to run the network even though the SoundFileSource will output a zero signal.
@@ -55,3 +54,21 @@ Parallel
     -> FileOutput { filename = "channel3.out" }
 }
 ```
+
+### Find spectral bin with largest magnitude
+
+The [`PowerSpectrum`](http://marsyas.info/assets/docs/sourceDoc/html/classMarsyas_1_1PowerSpectrum.html) MarSystem outputs a vertical vector of spectral magnitudes - it's a matrix with one column and as many rows as there are spectral bins. In order to get a single value corresponding to the bin with the largest magnitude, one would need to look at the values in each row, and select the row with the highest value.
+
+There is a MarSystem named [`MaxArgMax`](http://marsyas.info/assets/docs/sourceDoc/html/classMarsyas_1_1MaxArgMax.html) which selects a desired amount of *columns* with largest values. How do we get it to rather select among the *rows* of the PowerSpectrum output? The answer is the [`Transposer`](http://marsyas.info/assets/docs/sourceDoc/html/classMarsyas_1_1Transposer.html) MarSystem: it does a matrix transposition, i.e. flips the matrix around its diagonal, swapping rows for columns:
+```
+... -> PowerSpectrum -> Transposer -> MaxArgMax
+```
+
+Now, by default, `MaxArgMax` will select a single input column with largest value, but for each selected column will actually output 2 columns: one with the value and another with the index of the selected input column (like: value1, index1, ...). Let's say we want to end up with a single value which is the index only (because we care about which spectral bin has the highest value, and not what that value is). How do we drop the first output column containing the bin value?
+
+Again, we need to select only a portion of the matrix, but this time we know the *index* that we want to select (the second column), as opposed to the *value* (the largest-valued column) in the previous case. We can use the [`Selector`](http://marsyas.info/assets/docs/sourceDoc/html/classMarsyas_1_1Selector.html) MarSystem for this purpose. Note however that Selector operates on rows (observations) rather then columns (samples), but we want to drop the first column of the `MaxArgMax` output. Well, let's just use `Transposer` again, and then drop the first row:
+```
+... -> MaxArgMax -> Transposer -> Selector { disable = 0 }
+```
+
+Voilà!
