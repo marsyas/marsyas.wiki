@@ -72,3 +72,13 @@ Again, we need to select only a portion of the matrix, but this time we know the
 ```
 
 Voilà!
+
+### From autocorrelation to pitch
+
+The [`AutoCorrelation`](http://marsyas.info/assets/docs/sourceDoc/html/classMarsyas_1_1AutoCorrelation.html) MarSystem outputs the autocorrelation function of each input matrix. For pitch detection, we want to find the column index of the highest peak in that function, but not the index 0! (I will not go into details of the autocorrelation process here though...) If we used `MaxArgMax`, it would always find the value at index 0 the largest. We could remedy that by dropping a couple starting columns - but how many exactly?
+
+You probably see why finding N highest peaks is not the same task as finding N highest values (there could be a number of highest values all around a single peak). Instead of using `MaxArgMax`, we should rather use the [`Peaker`](http://marsyas.info/assets/docs/sourceDoc/html/classMarsyas_1_1Peaker.html). It will do a better job at finding peaks by looking at groups of adjacent values, and then output a matrix where the individual peak values are preserved while all others are set to zero. We can then use `MaxArgMax` to get the highest of those:
+```
+... -> AutoCorrelation -> Peaker -> MaxArgMax
+```
+`Peaker` also offers more control over the selection of peaks. Read more about that in its documentation linked under its name above.
