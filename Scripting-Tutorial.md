@@ -13,7 +13,7 @@ Series {
 }
 ```
 
-
+**Note:** An issue with the `hasData` control of `SoundFileSource` was present in Marsyas version 0.5.0-alpha, and fixed in 0.5.0-alpha1 so please make sure that you download the latest pre-built version from [SourceForge](http://sourceforge.net/projects/marsyas/) or build the latest state of the [release/0.5](https://github.com/marsyas/marsyas/tree/release/0.5) branch.
 
 ### Output to file
 
