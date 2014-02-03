@@ -6,6 +6,8 @@ Marsyas is a framework for composition and coordinated execution of data-process
 
 The fundamental element of the system is the abstract type MarSystem which represents a processing module and of which all concrete modules are subtypes. Moreover, the MarSystem also facilitates hierarchical composition of modules: each MarSystem can have other MarSystems as children. The purpose of this is for the parent MarSystem to coordinate execution and data passing between its child MarSystems. Concrete MarSystem subtypes that perform this kind of tasks are called *composite* MarSystems.
 
+A **complete list of all available MarSystems** and detailed documentation of each is provided [here](http://marsyas.info/assets/docs/sourceDoc/html/index.html). That is the comprehensive C++ library documentation, but the information is useful even if you don't intend to use the C++ library directly (but perhaps rather write Marsyas scripts, as introduced below).
+
 **Networks**
 
 A composition of MarSystems that exchange data to be processed is called a MarSystem *network*. A network is composed solely by means of adding MarSystems as children to *composite* MarSystems. Inputs and outputs of MarSystems are never explicitly connected, but the way data is passed between MarSystems is determined by the type of their parent.
