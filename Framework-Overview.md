@@ -20,7 +20,7 @@ An individual MarSystem can be asked to perform processing on a particular piece
 
 Each MarSystem has a set of parameters that affect its processing. They are called *controls*. Controls can be changed at any time between execution of MarSystems and will have effect on processed output data the next time processing is invoked. Moreover, controls of (potentially different) MarSystems can be *linked* so that whenever one changes, the other one immediately takes on the same value.
 
-### Scripting language
+### Scripting
 
 The simplest way to use Marsyas is to write Marsyas *scripts*. These are scripts written in the declarative Marsyas scripting language, which  provide very simple ways of specifying compositions of MarSystems. Various Marsyas tools can interpret these scripts, instantiate specified networks, execute the networks, inspect and debug their behavior, etc...
 
