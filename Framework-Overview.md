@@ -1,0 +1,40 @@
+### Architectural overview
+
+Marsyas is a framework for composition and coordinated execution of data-processing modules. It fits into the *actor* or *dataflow* programming paradigm. Aside from facilitating composition of modules, Marsyas also provides a huge collection of particular modules that do different kinds of processing, mainly for the purpose of Music (Information) Retrieval tasks.
+
+**MarSystems**
+
+The fundamental element of the system is the abstract type MarSystem which represents a processing module and of which all concrete modules are subtypes. Moreover, the MarSystem also facilitates hierarchical composition of modules: each MarSystem can have other MarSystems as children. The purpose of this is for the parent MarSystem to coordinate execution and data passing between its child MarSystems. Concrete MarSystem subtypes that perform this kind of tasks are called *composite* MarSystems.
+
+**Networks**
+
+A composition of MarSystems that exchange data to be processed is called a MarSystem *network*. A network is composed solely by means of adding MarSystems as children to *composite* MarSystems. Inputs and outputs of MarSystems are never explicitly connected, but the way data is passed between MarSystems is determined by the type of their parent.
+
+**Processing**
+
+An individual MarSystem can be asked to perform processing on a particular piece of data by invoking its *tick* method and providing input and output data locations as arguments. Once a network of MarSystems is composed, the complete network can be processed by invoking the same *tick* method on the single top-most MarSystem of the network hierarchy. The composite MarSystems will take care of invoking processing of their child MarSystems, while passing data produced by some MarSystems to other MarSystems.
+
+**Controls**
+
+Each MarSystem has a set of parameters that affect its processing. They are called *controls*. Controls can be changed at any time between execution of MarSystems and will have effect on processed output data the next time processing is invoked. Moreover, controls of (potentially different) MarSystems can be *linked* so that whenever one changes, the other one immediately takes on the same value.
+
+### Scripting language
+
+The simplest way to use Marsyas is to write Marsyas *scripts*. These are scripts written in the declarative Marsyas scripting language, which  provide very simple ways of specifying compositions of MarSystems. Various Marsyas tools can interpret these scripts, instantiate specified networks, execute the networks, inspect and debug their behavior, etc...
+
+### Inspector
+
+The Marsyas Inspector is a GUI program that interprets a Marsyas script and allows inspection of the declared network by visualizing its structure, allowing tick-by-tick execution, and displaying input, output and control data of any MarSystem in the network at any point of execution.
+
+The inspector is accessible in the following way:
+- **Mac OS X:** the Marsyas Inspector app
+- **Windows and Linux:** the `marsyas-inspector` executable in the `bin` subfolder of Marsyas
+
+### Command-line tools
+
+The `marsyas-run`tool provides real-time or as-fast-as-possible execution of Marsyas scripts. It interprets a script and then keeps *ticking* the script repeatedly until the `done` control of the top-level MarSystem becomes `true`. MarSystem controls can also be set as command-line arguments to the program. Invoke `marsyas-run -h` to get a description of all command-line arguments.
+
+
+The `marsyas-run` tool is accessible in the following way:
+- **Mac OS X:** the `marsyas-run` executable within the Marsyas Inspector app within the `Contents/MacOS` subfolder
+- **Windows and Linux:** the `marsyas-run` executable in the `bin` subfolder of Marsyas
