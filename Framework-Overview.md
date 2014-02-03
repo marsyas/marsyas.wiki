@@ -45,7 +45,7 @@ The inspector is accessible in the following way:
 
 ### Command-line tools
 
-The `marsyas-run`tool provides real-time or as-fast-as-possible execution of Marsyas scripts. It interprets a script and then keeps *ticking* the script repeatedly until the `done` control of the top-level MarSystem becomes `true`. MarSystem controls can also be set as command-line arguments to the program. Invoke `marsyas-run -h` to get a description of all command-line arguments.
+The `marsyas-run`tool provides real-time or as-fast-as-possible execution of Marsyas scripts. It interprets a script to construct a network, and then keeps *ticking* the network repeatedly until the `done` control of the top-level MarSystem becomes `true`. MarSystem controls can also be set as command-line arguments to the program. Invoke `marsyas-run -h` to get a description of all command-line arguments.
 
 
 The `marsyas-run` tool is accessible in the following way:
