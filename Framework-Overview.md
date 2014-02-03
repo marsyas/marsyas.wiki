@@ -16,9 +16,20 @@ A composition of MarSystems that exchange data to be processed is called a MarSy
 
 An individual MarSystem can be asked to perform processing on a particular piece of data by invoking its *tick* method and providing input and output data locations as arguments. Once a network of MarSystems is composed, the complete network can be processed by invoking the same *tick* method on the single top-most MarSystem of the network hierarchy. The composite MarSystems will take care of invoking processing of their child MarSystems, while passing data produced by some MarSystems to other MarSystems.
 
+Typically, large amount of data is processed by breaking it down into small chunks and *ticking* the network multiple times, each time providing the next chunk as input.
+
 **Controls**
 
-Each MarSystem has a set of parameters that affect its processing. They are called *controls*. Controls can be changed at any time between execution of MarSystems and will have effect on processed output data the next time processing is invoked. Moreover, controls of (potentially different) MarSystems can be *linked* so that whenever one changes, the other one immediately takes on the same value.
+Each MarSystem has a set of parameters that affect its processing: they are called *controls*. Each control has 2 attributes: a name and a type. Possible types are:
+- `mrs_bool` - true or false
+- `mrs_natural` - integer number
+- `mrs_real` - real number
+- `mrs_realvec` - matrix of real number
+- `mrs_string` - text
+
+Names and types of controls are defined by the MarSystem the belong to, and can not be changed by the user. The user can set controls to desired values of matching types. Controls can be changed at any time between processing steps (*ticks*) of a network, and will have effect on processed output data the next time processing is invoked (the network is *ticked*).
+
+Moreover, controls of same type (and potentially of different MarSystems) can be *linked* so that whenever one changes, the other one immediately takes on the same value.
 
 ### Scripting
 
