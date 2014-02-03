@@ -10,7 +10,7 @@ A **complete list of all available MarSystems** and detailed documentation of ea
 
 **Networks**
 
-A composition of MarSystems that exchange data to be processed is called a MarSystem *network*. A network is composed solely by means of adding MarSystems as children to *composite* MarSystems. Inputs and outputs of MarSystems are never explicitly connected, but the way data is passed between MarSystems is determined by the type of their parent.
+A composition of MarSystems that exchange data to be processed is called a MarSystem *network*. A network is composed solely by means of adding MarSystems as children to *composite* MarSystems. Inputs and outputs of MarSystems are never explicitly connected, but the way data is passed between MarSystems is determined by the type of their parent. Examples of composite MarSystems: Series, Parallel, Fanout,.. The type-names are quite self-explanatory.
 
 **Processing**
 
