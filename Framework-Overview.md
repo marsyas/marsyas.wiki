@@ -24,7 +24,7 @@ Each MarSystem has a set of parameters that affect its processing: they are call
 - `mrs_bool` - true or false
 - `mrs_natural` - integer number
 - `mrs_real` - real number
-- `mrs_realvec` - matrix of real number
+- `mrs_realvec` - matrix of real numbers
 - `mrs_string` - text
 
 Names and types of controls are defined by the MarSystem the belong to, and can not be changed by the user. The user can set controls to desired values of matching types. Controls can be changed at any time between processing steps (*ticks*) of a network, and will have effect on processed output data the next time processing is invoked (the network is *ticked*).
