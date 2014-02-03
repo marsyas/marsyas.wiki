@@ -4,7 +4,13 @@ Marsyas is a framework for composition and coordinated execution of data-process
 
 **MarSystems**
 
-The fundamental element of the system is the abstract type MarSystem which represents a processing module and of which all concrete modules are subtypes. Moreover, the MarSystem also facilitates hierarchical composition of modules: each MarSystem can have other MarSystems as children. The purpose of this is for the parent MarSystem to coordinate execution and data passing between its child MarSystems. Concrete MarSystem subtypes that perform this kind of tasks are called *composite* MarSystems.
+The fundamental element of the framework is the abstract type MarSystem which represents an individual processing element. All concrete processing elements are subtypes of MarSystem.
+
+A MarSystem takes as input a 2-dimensional matrix of real numbers and produces output data of the same kind. Different columns of the matrix represent successive moments in time, while different rows represent data that occurs at the same moment in time. Hence, columns are called *samples* and rows are called *observations*. In addition, a third attribute is associated with input and output: *sample rate*. It describes the rate of succession of samples in time and some processing depends on it.
+
+Input and output of a MarSystem can be of different formats (numbers of rows and columns and sample rate). The specific kind of processing of a MarSystem determines the dependency between the input and output formats. Typically, a MarSystem can work with any input format and will adjust its output format accordingly. For example: the `Spectrum` MarSystem which performs a DFT on the input data will accept a row of samples of any size as input and will produce a column of equal number of elements as output. The output sample rate will be the division of the input sample rate with the number of input samples.
+
+The abstract MarSystem type also facilitates hierarchical composition of modules: each MarSystem can have other MarSystems as children. The purpose of this is for the parent MarSystem to coordinate execution and data passing between its child MarSystems. Concrete MarSystem subtypes that perform this kind of tasks are called *composite* MarSystems.
 
 A **complete list of all available MarSystems** and detailed documentation of each is provided [here](http://marsyas.info/assets/docs/sourceDoc/html/index.html). That is the comprehensive C++ library documentation, but the information is useful even if you don't intend to use the C++ library directly (but perhaps rather write Marsyas scripts, as introduced below).
 
