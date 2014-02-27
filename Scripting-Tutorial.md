@@ -15,45 +15,21 @@ Series {
 
 **Note:** An issue with the `hasData` control of `SoundFileSource` was present in Marsyas version 0.5.0-alpha, and fixed in 0.5.0-alpha1 so please make sure that you download the latest pre-built version from [SourceForge](http://sourceforge.net/projects/marsyas/) or build the latest state of the [release/0.5](https://github.com/marsyas/marsyas/tree/release/0.5) branch.
 
+
 ### Output to file
 
 Marsyas would be far less useful if it couldn't cooperate with other software. One of the important facilities for cooperation is outputting computed data in a format easily usable by other software.
 
-It is possible to have Marsyas output a single-observation data flow as a text file containing a single column of floating point numbers. That can be easily imported for example by MATLAB or octave using the command `load`.
+Perhaps the simplest form of output to file may be the Comma-Separated Values (CSV) output, implemented by the `CsvSink` MarSystem, which can easily be imported by MATLAB, Octave, LibreOffice, Microsoft Excel, etc. In the produced CSV file, rows (records) represent samples and columns (fields) represent observations. By default, fields will be separated by commas, but any separator string may be specified using the `separator` control.
 
-In order to achieve this, the `PlotSink` MarSystem must be used with a particular combination of control values:
 ```
-PlotSink
-{
-    filename = "my-output-file"
-    sequence = false
-    single_file = true
-    no_ticks = true
-}
+... -> CsvSink { separator = " " }
 ```
-The meaning of controls:
-- `sequence = false` : Do not output one file per tick.
-- `single_file = true` : Do output all ticks combined into a single file.
-- `no_ticks = true` : Do not insert any separators between data produced in different ticks.
 
-**Note:** If the input to `PlotSink` has more than one observation, the data will be written into the file with observations interleaved in the same column, which will make it difficult to separate and reuse in another software.
+Among other MarSystems which output to file, the following are probably most useful:
+- [`WekaSink`](http://marsyas.info/assets/docs/sourceDoc/html/classMarsyas_1_1WekaSink.html)
+- [`SoundFileSink`](http://marsyas.info/assets/docs/sourceDoc/html/classMarsyas_1_1SoundFileSink.html)
 
-If you need to output multiple observations, I would suggest to split the observations using a `Parallel` and then use one `PlotSink` per observation. In order to avoid setting the above mentioned controls of `PlotSink` again and again, making a prototype comes useful. The following example shows how to use 3 instances of PlotSink to output the data flow of 3 observations, each to an individual file:
-```
-Parallel
-{
-    ~ FileOutput : PlotSink
-    {
-        sequence = false
-        single_file = true
-        no_ticks = true
-    }
-
-    -> FileOutput { filename = "channel1.out" }
-    -> FileOutput { filename = "channel2.out" }
-    -> FileOutput { filename = "channel3.out" }
-}
-```
 
 ### Find spectral bin with largest magnitude
 
