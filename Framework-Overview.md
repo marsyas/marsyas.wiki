@@ -40,20 +40,3 @@ Moreover, controls of same type (and potentially of different MarSystems) can be
 ### Scripting
 
 The simplest way to use Marsyas is to write Marsyas *scripts*. These are scripts written in the declarative Marsyas scripting language, which  provide very simple ways of specifying compositions of MarSystems. Various Marsyas tools can interpret these scripts, instantiate specified networks, execute the networks, inspect and debug their behavior, etc...
-
-### Inspector
-
-The Marsyas Inspector is a GUI program that interprets a Marsyas script and allows inspection of the declared network by visualizing its structure, allowing tick-by-tick execution, and displaying input, output and control data of any MarSystem in the network at any point of execution.
-
-The inspector is accessible in the following way:
-- **Mac OS X:** the Marsyas Inspector app
-- **Windows and Linux:** the `marsyas-inspector` executable in the `bin` subfolder of Marsyas
-
-### Command-line tools
-
-The `marsyas-run`tool provides real-time or as-fast-as-possible execution of Marsyas scripts. It interprets a script to construct a network, and then keeps *ticking* the network repeatedly until the `done` control of the top-level MarSystem becomes `true`. MarSystem controls can also be set as command-line arguments to the program. Invoke `marsyas-run -h` to get a description of all command-line arguments.
-
-
-The `marsyas-run` tool is accessible in the following way:
-- **Mac OS X:** the `marsyas-run` executable within the Marsyas Inspector app within the `Contents/MacOS` subfolder
-- **Windows and Linux:** the `marsyas-run` executable in the `bin` subfolder of Marsyas
