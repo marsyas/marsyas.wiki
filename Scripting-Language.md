@@ -56,7 +56,7 @@ Series {
 
 ### Control Values
 **Syntax:**
-> *control-declaration* ::= [ __"+"__ ] [ __"(public)"__ ] *control-name* __"="__ *control-value*  
+> *control-declaration* ::= [ __"+"__ ] [ __"public"__ ] *control-name* __"="__ *control-value*  
 > *control-value* ::= *literal-value* | *control-path* | *expression-value*
 
 To declare control values for a MarSystem, add a sequence of control assignments to the body of its declaration.
@@ -78,7 +78,7 @@ Note that there is no requirement to declare any control. All undeclared control
 
 If a plus sign `+` is prepended to a control declaration, a new control with the given name and value will be created. This is especially useful in combination with control links, expression values and prototypes (see explanation and examples below).
 
-Moreover, if the keyword `(public)` (including the parenthesis) is prepended to the control name, the control will get a special "public" status. This currently doesn't affect MarSystem behavior in any way, but it allows Marsyas tools (for example the Inspector) to hide the other (non-public) controls wich are not meant for direct interaction by the user.
+Moreover, if the keyword `public` is prepended to the control name, the control will get a special "public" status. This currently doesn't affect MarSystem behavior in any way, but it allows Marsyas tools (for example the Inspector) to hide the other (non-public) controls wich are not meant for direct interaction by the user.
 
 
 #### Literal Values
@@ -124,7 +124,7 @@ The following example uses a control link to expose the 'filename' control of a 
 ```
 Series
 {
-    + (public) input = ""
+    + public input = ""
     -> SoundFileSource { filename = /input }
 }
 ```
@@ -157,7 +157,7 @@ The following example creates a series of harmonic oscillations at multiples of 
 ```
 Parallel
 {
-    + (public) frequency = 330.0
+    + public frequency = 330.0
     -> SineSource { frequency = /frequency }
     -> SineSource { frequency = (/frequency * 3.0) }
     -> SineSource { frequency = (/frequency * 5.0) }
